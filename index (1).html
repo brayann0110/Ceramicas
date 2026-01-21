@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cerámicas Mariale </title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: linear-gradient(90deg, #4a148c, #7b1fa2);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.categorias button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #6a1b9a;
+    color: white;
+    cursor: pointer;
+}
+
+.categorias button:hover {
+    background: #4a148c;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.precio {
+    font-weight: bold;
+    color: #6a1b9a;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+footer {
+    background: #ddd;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🕯️ Cerámicas Sagradas</h1>
+<p>Figuras religiosas, esotéricas y decorativas</p>
+</header>
+
+<div class="container">
+
+<h2>Catálogo</h2>
+
+<div class="categorias">
+<button onclick="filtrar('santos')">Santos</button>
+<button onclick="filtrar('arcangeles')">Arcángeles</button>
+<button onclick="filtrar('esotericos')">Esotéricos</button>
+<button onclick="filtrar('malandros')">Malandros</button>
+<button onclick="filtrar('animales')">Animales</button>
+<button onclick="filtrar('calaveras')">Calaveras y Muerte</button>
+<button onclick="filtrar('todo')">Ver todo</button>
+</div>
+
+<div class="productos">
+
+<!-- SANTOS -->
+<div class="producto santos">
+<img src="san-judas.jpg">
+<h3>San Judas Tadeo</h3>
+<p class="precio">$50.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20de%20San%20Judas%20Tadeo.%20Precio:%20$50.000"
+target="_blank">Comprar</a>
+</div>
+
+<div class="producto santos">
+<img src="virgen.jpg">
+<h3>Virgen María</h3>
+<p class="precio">$45.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20de%20la%20Virgen%20María.%20Precio:%20$45.000"
+target="_blank">Comprar</a>
+</div>
+
+<!-- ARCÁNGELES -->
+<div class="producto arcangeles">
+<img src="sanmiguel.jpg">
+<h3>San Miguel Arcángel</h3>
+<p class="precio">$55.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20de%20San%20Miguel%20Arcángel.%20Precio:%20$55.000"
+target="_blank">Comprar</a>
+</div>
+
+<!-- ESOTÉRICOS -->
+<div class="producto esotericos">
+<img src="buda.jpg">
+<h3>Buda</h3>
+<p class="precio">$48.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20de%20Buda.%20Precio:%20$48.000"
+target="_blank">Comprar</a>
+</div>
+
+<!-- MALANDROS -->
+<div class="producto malandros">
+<img src="santa-muerte.jpg">
+<h3>Santa Muerte</h3>
+<p class="precio">$60.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20de%20la%20Santa%20Muerte.%20Precio:%20$60.000"
+target="_blank">Comprar</a>
+</div>
+
+<!-- ANIMALES -->
+<div class="producto animales">
+<img src="lobo.jpg">
+<h3>Lobo Espiritual</h3>
+<p class="precio">$40.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20figura%20del%20Lobo%20Espiritual.%20Precio:%20$40.000"
+target="_blank">Comprar</a>
+</div>
+
+<!-- CALAVERAS -->
+<div class="producto calaveras">
+<img src="calavera.jpg">
+<h3>Calavera Decorativa</h3>
+<p class="precio">$38.000</p>
+<a class="btn"
+href="https://wa.me/573126509901?text=Hola,%20quiero%20la%20Calavera%20Decorativa.%20Precio:%20$38.000"
+target="_blank">Comprar</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+<p>📿 Cerámicas Mariale © 2026</p>
+</footer>
+
+<script>
+function filtrar(categoria) {
+    let productos = document.querySelectorAll('.producto');
+    productos.forEach(p => {
+        if (categoria === 'todo' || p.classList.contains(categoria)) {
+            p.style.display = 'block';
+        } else {
+            p.style.display = 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
